@@ -1,0 +1,17 @@
+name: pull-strix-image
+on: workflow_dispatch
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Pull sandbox image
+        run: docker pull ghcr.io/usestrix/strix-sandbox:1.4.2
+      - name: Save as compressed tar
+        run: docker save ghcr.io/usestrix/strix-sandbox:1.4.2 | gzip -1 > strix.tar.gz
+      - name: Upload image archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: strix-image
+          path: strix.tar.gz
+          retention-days: 7
